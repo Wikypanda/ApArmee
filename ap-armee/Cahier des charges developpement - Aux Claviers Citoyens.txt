@@ -1,0 +1,157 @@
+Jeunes citoyennes et citoyens, votre mission si vous l acceptez est de mettre en oeuvre les services numeriques necessaires a la pratique du e-sport en environnement militaire.
+Le e-sport (ou sport electronique) designe la pratique competitive du jeu video organisee sous forme de tournoi.
+Pour les militaires, le e-sport permet de developper des competences essentielles comme la capacite de prise de decision rapide, la gestion du stress, le travail en equipe et la coordination ou encore le leadership. Tout comme le sport traditionnel, le e-sport permet de renforcer la cohesion des equipes en creant du lien social par une activite ludique, notamment pendant les temps de repos entre les entrainements et les missions. Il contribue a forger un esprit de corps en stimulant la fierte d appartenance et la motivation.
+Vous etes des jeunes etudiants en BTS SIO ou CIEL. Vous vous destinez a une carriere dans le numerique, domaine essentiel dans le monde d aujourd hui, veritable levier de transformation qui influence notre facon de vivre et de travailler et contribue a la souverainete nationale. Le commissariat au numerique de defense viendra bientot a votre rencontre pour vous soumettre un projet pedagogique novateur.
+Vous aurez a developper une application permettant de suivre l evolution du score durant les tournois. Cette application sera connectee a des objets connectes afin de proposer une experience fusionnant competition virtuelle et effets reels. Pour realiser cela, les competences des etudiants BTS SIO-SLAM et BTS CIEL s associeront. Les BTS SIO-SIR contribueront a ce defi pour deployer les postes des joueurs, les moyens reseaux et les serveurs hebergeant l application developpee. Des techniciens du Commissariat au Numerique de Defense (CND) viendront a votre rencontre pour vous expliquer les attends et vous aider a relever ce defi.
+Au terme d une premiere phase projet vous presenterez le resultat aux equipes du CND qui vous attribueront un score. Les meilleurs lycees seront qualifies pour un tournoi de e-sport qui se tiendra le 1er avril prochain sur la Base aerienne ecole 721 de Rochefort, haut lieu de la formation des sous-officiers techniciens numeriques de l armee de l air et de l espace. Durant cette journee vous observerez les moyens que vous avez developpes concretement mis en oeuvre. Au terme de ce tournoi qui rassemblera etudiants et jeunes militaires, le classement final sera etabli et les meilleurs seront recompenses.
+Etes-vous prets a relever le defi ?
+Alors aux claviers citoyens.
+
+1. Contexte:
+Dans le cadre du projet Aux Claviers Citoyens, une application permettant de compter le score des differentes parties est necessaire. Cette application devra permettre de gerer et visualiser les tournois et leurs participants.
+
+2. Objectifs:
+Cette application doit permettre:
+* La gestion de l authentification
+* La gestion des utilisateurs
+* La gestion du tournoi (notamment la possibilite de creer, modifier, afficher les resultats, ...)
+* La gestion des equipes qui participent a ces tournois 
+* La gestion des matchs
+
+Pour cela, le contrat d API suivant vous est fourni:
+
+A. Gestion de l authentification
+
+Fonction : OAuth2 Password Token
+Description Litterale : Cette fonction permet d obtenir un passeport numerique securise (un jeton) pour prouver votre identite aupres de l API. C est l etape necessaire avant d acceder a toutes les autres fonctions qui exigent d etre connecte.
+Ce que la fonction a besoin de recevoir (Entree) : Votre adresse e-mail (dans le champ username) et votre mot de passe personnel.
+Ce que la fonction renvoie (Sortie) : Un jeton d acces (le passeport numerique) qui contient votre identite et un code de validite (type Bearer), ainsi que sa duree de vie en secondes.
+
+Fonction : User login
+Description Litterale : C est la fonction classique de connexion. Elle verifie que votre e-mail et votre mot de passe sont corrects pour vous laisser entrer dans le systeme.
+Ce que la fonction a besoin de recevoir (Entree) : Votre adresse e-mail et votre mot de passe personnel.
+Ce que la fonction renvoie (Sortie) : Un jeton d acces (votre passeport numerique) avec son type et sa duree de validite.
+
+Fonction : Register a new user
+Description Litterale : C est la fonction d inscription. Elle cree votre nouveau compte dans le systeme.
+Ce que la fonction a besoin de recevoir (Entree) : Votre adresse e-mail et le mot de passe que vous souhaitez utiliser.
+Ce que la fonction renvoie (Sortie) : Un jeton d acces pour votre session nouvellement creee.
+
+Fonction : Get the current authenticated user
+Description Litterale : Permet de savoir qui vous etes (votre profil) en tant qu utilisateur actuellement connecte.
+Ce que la fonction a besoin de recevoir (Entree) : Votre jeton d acces (pour prouver que vous etes connecte).
+Ce que la fonction renvoie (Sortie) : Vos informations publiques : votre identifiant unique, votre e-mail et votre nom (s il existe).
+
+B. Gestion des utilisateurs
+
+Fonction : Get a user by id
+Description Litterale : Recupere les informations d un autre utilisateur en connaissant son numero d identification unique.
+Ce que la fonction a besoin de recevoir (Entree) : Le numero d identification (ID) de l utilisateur recherche.
+Ce que la fonction renvoie (Sortie) : Les informations publiques de l utilisateur (ID, e-mail, nom).
+
+Fonction : Update user details
+Description Litterale : Permet de modifier vos informations personnelles, comme votre e-mail ou votre nom d affichage.
+Ce que la fonction a besoin de recevoir (Entree) : Le numero d identification (ID) de votre compte, et les nouvelles informations que vous souhaitez modifier (votre nouvel e-mail ou nom).
+Ce que la fonction renvoie (Sortie) : Vos informations publiques mises a jour (ID, e-mail, nom).
+
+Fonction : Update user password
+Description Litterale : Permet de changer votre mot de passe actuel.
+Ce que la fonction a besoin de recevoir (Entree) : Le numero d identification (ID) de votre compte et votre nouveau mot de passe (qui doit avoir entre 8 et 48 caracteres).
+Ce que la fonction renvoie (Sortie) : Un message de succes confirmant que la mise a jour a ete effectuee.
+
+C. Gestion du tournoi
+
+Fonction : List tournaments
+Description Litterale : Donne la liste complete de tous les tournois disponibles dans le systeme.
+Ce que la fonction a besoin de recevoir (Entree) : Aucun.
+Ce que la fonction renvoie (Sortie) : Une liste d objets contenant pour chaque tournoi : son ID, son nom, le jeu pratique et son etat actuel.
+
+Fonction : Create a tournament
+Description Litterale : Permet de creer et d organiser un nouveau tournoi.
+Ce que la fonction a besoin de recevoir (Entree) : Le nom du tournoi, le jeu concerne, et le nombre d equipes qui participeront (au moins 2).
+Ce que la fonction renvoie (Sortie) : Les details du tournoi qui vient d etre cree.
+
+Fonction : Get a tournament
+Description Litterale : Affiche les details precis d un tournoi en particulier.
+Ce que la fonction a besoin de recevoir (Entree) : Le numero d identification (ID) du tournoi.
+Ce que la fonction renvoie (Sortie) : Les details du tournoi (ID, nom, jeu, statut).
+
+Fonction : Update a tournament
+Description Litterale : Permet a l organisateur de modifier les informations du tournoi (nom, jeu ou statut).
+Ce que la fonction a besoin de recevoir (Entree) : Le numero d identification (ID) du tournoi, et les informations a modifier (nom, jeu ou statut).
+Ce que la fonction renvoie (Sortie) : Les details du tournoi mis a jour.
+
+Fonction : Delete a tournament
+Description Litterale : Permet de supprimer definitivement un tournoi du systeme.
+Ce que la fonction a besoin de recevoir (Entree) : Le numero d identification (ID) du tournoi.
+Ce que la fonction renvoie (Sortie) : Un message de succes confirmant la suppression.
+
+D. Gestion des equipes
+
+Fonction : List teams for a tournament
+Description Litterale : Donne la liste des equipes inscrites a un tournoi donne.
+Ce que la fonction a besoin de recevoir (Entree) : Le numero d identification (ID) du tournoi.
+Ce que la fonction renvoie (Sortie) : Une liste d objets avec les details de chaque equipe (ID, nom et points accumules).
+
+Fonction : Create a team in a tournament
+Description Litterale : Permet d inscrire une nouvelle equipe dans un tournoi.
+Ce que la fonction a besoin de recevoir (Entree) : Le numero d identification (ID) du tournoi, et le nom de la nouvelle equipe.
+Ce que la fonction renvoie (Sortie) : Les details de l equipe qui vient d etre creee.
+
+Fonction : Get a team in a tournament
+Description Litterale : Affiche les details precis d une equipe dans un tournoi.
+Ce que la fonction a besoin de recevoir (Entree) : Le numero d identification (ID) du tournoi et l ID de l equipe.
+Ce que la fonction renvoie (Sortie) : Les details de l equipe (ID, nom, points).
+
+Fonction : Update a team in a tournament
+Description Litterale : Permet de changer le nom d une equipe dans un tournoi.
+Ce que la fonction a besoin de recevoir (Entree) : Le numero d identification (ID) du tournoi, l ID de l equipe, et le nouveau nom (optionnel).
+Ce que la fonction renvoie (Sortie) : Les details de l equipe mise a jour.
+
+Fonction : Delete a team in a tournament
+Description Litterale : Permet de retirer une equipe d un tournoi.
+Ce que la fonction a besoin de recevoir (Entree) : Le numero d identification (ID) du tournoi et l ID de l equipe.
+Ce que la fonction renvoie (Sortie) : Un message de succes confirmant la suppression.
+
+E&F. GESTION DES MATCHS ET ROUND
+
+Fonction : List rounds for a tournament
+Description Litterale : Donne la liste des tours de jeu (rounds) qui composent un tournoi.
+Ce que la fonction a besoin de recevoir (Entree) : Le numero d identification (ID) du tournoi.
+Ce que la fonction renvoie (Sortie) : Une liste d objets decrivant chaque round (ID, nom et liste des IDs des matchs qui le composent).
+
+Fonction : Get a round in a tournament
+Description Litterale : Affiche les details precis d un tour de jeu (round) dans un tournoi.
+Ce que la fonction a besoin de recevoir (Entree) : Le numero d identification (ID) du tournoi et l ID du round.
+Ce que la fonction renvoie (Sortie) : Les details du round.
+
+Fonction : List matches for a tournament
+Description Litterale : Donne la liste de tous les matchs prevus dans un tournoi.
+Ce que la fonction a besoin de recevoir (Entree) : Le numero d identification (ID) du tournoi.
+Ce que la fonction renvoie (Sortie) : Une liste d objets decrivant chaque match (ID, IDs des deux equipes qui s affrontent, et leurs scores respectifs).
+
+Fonction : Get a match in a tournament
+Description Litterale : Affiche les details precis d un match specifique.
+Ce que la fonction a besoin de recevoir (Entree) : Le numero d identification (ID) du tournoi et l ID du match.
+Ce que la fonction renvoie (Sortie) : Les details du match.
+
+Fonction : Update match points
+Description Litterale : Permet d enregistrer le score pour une equipe dans un match en cours.
+Ce que la fonction a besoin de recevoir (Entree) : Le numero d identification (ID) du tournoi, l ID du match, l ID de l equipe dont le score change, et le nouveau score de cette equipe.
+Ce que la fonction renvoie (Sortie) : Un message de succes confirmant la mise a jour.
+
+G. Bonus
+
+Une fois cette partie developpee et fonctionnelle, s il vous reste du temps, un bonus vous est propose. 
+Il conviendra pour cette partie de realiser un "front-end" de cette application. Il s agit de l apparence de l application et l interface avec l utilisateur. Vous pourrez vous inspirer des captures d ecran provenant de la maquette realisee et des quelques pages de front qui vous seront donnees pendant votre projet...ou inventer une tout autre interface. A vous de jouer.
+
+3. Schema 
+
+4. Ressources fournies
+
+* Le present document. 
+* Le contrat d API
+* Des images correspondantes a la maquette du front (en annexe)
+* Les premieres pages du front (en cours de projet)
+
+5. ANNEXE: Extrait maquette ACC

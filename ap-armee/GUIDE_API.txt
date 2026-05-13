@@ -1,0 +1,441 @@
+================================================================================
+                     AP ARMEE - GUIDE DES REQUETES API
+================================================================================
+
+Ce guide explique toutes les requetes disponibles sur l'API AP ARMEE.
+Base URL: http://localhost/ap-armee-final/api
+
+================================================================================
+                           AUTHENTIFICATION
+================================================================================
+
+Toutes les requetes (sauf auth) necessitent un token JWT.
+
+2 facons de transmettre le token:
+  1. Header: Authorization: Bearer VOTRE_TOKEN
+  2. URL: ?token=VOTRE_TOKEN
+
+--------------------------------------------------------------------------------
+OBTENIR UN TOKEN (Connexion OAuth2)
+--------------------------------------------------------------------------------
+POST /api/auth/token
+
+Body (JSON):
+{
+    "username": "votre@email.com",
+    "password": "votremotdepasse"
+}
+
+Reponse:
+{
+    "success": true,
+    "data": {
+        "access_token": "eyJ0eXAiOiJKV1Q...",
+        "token_type": "Bearer",
+        "expires_in": 3600
+    }
+}
+
+Exemple (JavaScript navigateur):
+fetch('/ap-armee-final/api/auth/token', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ username: 'email@test.com', password: 'password123' })
+}).then(r => r.json()).then(console.log);
+
+--------------------------------------------------------------------------------
+INSCRIPTION (Creer un compte)
+--------------------------------------------------------------------------------
+POST /api/auth/register
+
+Body (JSON):
+{
+    "email": "nouveau@email.com",
+    "password": "motdepasse123",
+    "name": "Votre Nom"
+}
+
+Reponse: Token JWT + infos utilisateur
+
+--------------------------------------------------------------------------------
+CONNEXION CLASSIQUE
+--------------------------------------------------------------------------------
+POST /api/auth/login
+
+Body (JSON):
+{
+    "email": "votre@email.com",
+    "password": "votremotdepasse"
+}
+
+Reponse: Token JWT + infos utilisateur
+
+--------------------------------------------------------------------------------
+UTILISATEUR CONNECTE
+--------------------------------------------------------------------------------
+GET /api/auth/me?token=VOTRE_TOKEN
+
+Reponse: Infos de l'utilisateur authentifie
+
+
+================================================================================
+                              TOURNOIS
+================================================================================
+
+--------------------------------------------------------------------------------
+LISTER TOUS LES TOURNOIS
+--------------------------------------------------------------------------------
+GET /api/tournois?token=VOTRE_TOKEN
+
+Exemple navigateur:
+http://localhost/ap-armee-final/api/tournois?token=eyJ0eXAiOiJKV1Q...
+
+--------------------------------------------------------------------------------
+OBTENIR UN TOURNOI
+--------------------------------------------------------------------------------
+GET /api/tournois/{id}?token=VOTRE_TOKEN
+
+Exemple:
+http://localhost/ap-armee-final/api/tournois/TOURNOI_877357da?token=...
+
+--------------------------------------------------------------------------------
+CREER UN TOURNOI
+--------------------------------------------------------------------------------
+POST /api/tournois?token=VOTRE_TOKEN
+
+Body (JSON):
+{
+  "nom": "Nouveau Tournoi",
+  "nomJeu": "League of Legends",
+  "nbreInscription": 4,
+  "statuts": "Planifie",
+  "id_gagnant": "EQUIPE_87730afc" 
+}
+
+Note: avec le schéma actuel, `id_gagnant` est obligatoire. Si vous voulez créer un
+tournoi sans gagnant initial, appliquez la migration `migrations/002_allow_null_winner.sql`.
+
+--------------------------------------------------------------------------------
+MODIFIER UN TOURNOI
+--------------------------------------------------------------------------------
+PUT /api/tournois/{id}?token=VOTRE_TOKEN
+
+Body (JSON):
+{
+    "nom": "Nom Modifie",
+    "statuts": "En cours"
+}
+
+--------------------------------------------------------------------------------
+SUPPRIMER UN TOURNOI
+--------------------------------------------------------------------------------
+DELETE /api/tournois/{id}?token=VOTRE_TOKEN
+
+--------------------------------------------------------------------------------
+MATCHS D'UN TOURNOI
+--------------------------------------------------------------------------------
+GET /api/tournois/{id}/matchs?token=VOTRE_TOKEN
+
+
+================================================================================
+                              EQUIPES
+================================================================================
+
+--------------------------------------------------------------------------------
+LISTER TOUTES LES EQUIPES
+--------------------------------------------------------------------------------
+GET /api/equipes?token=VOTRE_TOKEN
+
+--------------------------------------------------------------------------------
+OBTENIR UNE EQUIPE
+--------------------------------------------------------------------------------
+GET /api/equipes/{id}?token=VOTRE_TOKEN
+
+--------------------------------------------------------------------------------
+CREER UNE EQUIPE
+--------------------------------------------------------------------------------
+POST /api/equipes?token=VOTRE_TOKEN
+
+Body (JSON):
+{
+  "nom": "Nouvelle Equipe",
+  "points": 0,
+  "image": null,
+  "tournoi": "TOURNOI_877357da"
+}
+
+--------------------------------------------------------------------------------
+MODIFIER UNE EQUIPE
+--------------------------------------------------------------------------------
+PUT /api/equipes/{id}?token=VOTRE_TOKEN
+
+Body (JSON):
+{
+    "nom": "Nom Modifie",
+    "points": 100
+}
+
+--------------------------------------------------------------------------------
+SUPPRIMER UNE EQUIPE
+--------------------------------------------------------------------------------
+DELETE /api/equipes/{id}?token=VOTRE_TOKEN
+
+--------------------------------------------------------------------------------
+AJOUTER DES POINTS
+--------------------------------------------------------------------------------
+POST /api/equipes/{id}/points?token=VOTRE_TOKEN
+
+Body (JSON):
+{
+    "points": 50
+}
+
+
+================================================================================
+                               MATCHS
+================================================================================
+
+--------------------------------------------------------------------------------
+LISTER TOUS LES MATCHS
+--------------------------------------------------------------------------------
+GET /api/matchs?token=VOTRE_TOKEN
+
+--------------------------------------------------------------------------------
+OBTENIR UN MATCH
+--------------------------------------------------------------------------------
+GET /api/matchs/{id}?token=VOTRE_TOKEN
+
+--------------------------------------------------------------------------------
+CREER UN MATCH
+--------------------------------------------------------------------------------
+POST /api/matchs?token=VOTRE_TOKEN
+
+Body (JSON):
+{
+  "tournoi": "TOURNOI_877357da",
+  "equipe1": "EQUIPE_xxx",
+  "equipe2": "EQUIPE_yyy",
+  "score_equipe1": 0,
+  "score_equipe2": 0
+}
+
+--------------------------------------------------------------------------------
+METTRE A JOUR LES SCORES
+--------------------------------------------------------------------------------
+PUT /api/matchs/{id}/scores?token=VOTRE_TOKEN
+
+Body (JSON):
+{
+  "score_equipe1": 3,
+  "score_equipe2": 1
+}
+
+--------------------------------------------------------------------------------
+OBTENIR LE GAGNANT
+--------------------------------------------------------------------------------
+GET /api/matchs/{id}/winner?token=VOTRE_TOKEN
+
+--------------------------------------------------------------------------------
+SUPPRIMER UN MATCH
+--------------------------------------------------------------------------------
+DELETE /api/matchs/{id}?token=VOTRE_TOKEN
+
+
+================================================================================
+                              MEMBRES
+================================================================================
+
+--------------------------------------------------------------------------------
+LISTER TOUS LES MEMBRES
+--------------------------------------------------------------------------------
+GET /api/membres?token=VOTRE_TOKEN
+
+--------------------------------------------------------------------------------
+OBTENIR UN MEMBRE
+--------------------------------------------------------------------------------
+GET /api/membres/{id}?token=VOTRE_TOKEN
+
+--------------------------------------------------------------------------------
+CREER UN MEMBRE
+--------------------------------------------------------------------------------
+POST /api/membres?token=VOTRE_TOKEN
+
+Body (JSON):
+{
+  "nom": "Dupont",
+  "prenom": "Jean",
+  "pseudo": "JDupont",
+  "id_equipe": "EQUIPE_xxx"
+
+================================================================================
+                UTILISATEURS
+================================================================================
+
+GET /api/users/{id}?token=VOTRE_TOKEN
+PUT /api/users/{id}?token=VOTRE_TOKEN
+Body (JSON): { "email": "nouveau@email.com", "name": "Nouveau Nom" }
+
+PUT /api/users/{id}/password?token=VOTRE_TOKEN
+Body (JSON): { "current_password": "ancien", "new_password": "nouveau" }
+
+================================================================================
+                ROUNDS (MANCHES)
+================================================================================
+
+GET /api/rounds?token=VOTRE_TOKEN
+GET /api/rounds/{id}?token=VOTRE_TOKEN
+PUT /api/rounds/{id}?token=VOTRE_TOKEN
+Body (JSON): { "score": "10-8" }
+
+GET /api/tournois/{id}/rounds?token=VOTRE_TOKEN
+}
+
+--------------------------------------------------------------------------------
+MODIFIER UN MEMBRE
+--------------------------------------------------------------------------------
+PUT /api/membres/{id}?token=VOTRE_TOKEN
+
+Body (JSON):
+{
+    "nom": "Dupont",
+    "pseudo": "NouveauPseudo"
+}
+
+--------------------------------------------------------------------------------
+SUPPRIMER UN MEMBRE
+--------------------------------------------------------------------------------
+DELETE /api/membres/{id}?token=VOTRE_TOKEN
+
+
+================================================================================
+                        CODES DE REPONSE HTTP
+================================================================================
+
+200 OK          - Requete reussie
+201 Created     - Ressource creee avec succes
+400 Bad Request - Donnees invalides ou manquantes
+401 Unauthorized- Token manquant ou invalide
+404 Not Found   - Ressource non trouvee
+405 Method Not Allowed - Methode HTTP non supportee
+500 Server Error- Erreur serveur
+
+
+================================================================================
+                   ORDRE DE SUPPRESSION (IMPORTANT)
+================================================================================
+
+A cause des contraintes de cles etrangeres, vous devez respecter cet ordre
+pour supprimer des donnees sans erreur:
+
+ORDRE DE SUPPRESSION:
+---------------------
+1. MEMBRES      - Supprimer d'abord les membres des equipes
+2. MATCHS       - Supprimer les matchs (et leurs participations)
+3. EQUIPES      - Supprimer les equipes (une fois vides)
+4. TOURNOIS     - Supprimer les tournois en dernier
+
+EXEMPLE - Supprimer une equipe completement:
+--------------------------------------------
+Etape 1: Lister les membres de l'equipe
+GET /api/membres?token=VOTRE_TOKEN
+(filtrer par id_equipe)
+
+Etape 2: Supprimer chaque membre
+DELETE /api/membres/{id_membre}?token=VOTRE_TOKEN
+
+Etape 3: Supprimer les participations aux matchs
+(les matchs lies a cette equipe dans la table JOUER)
+
+Etape 4: Supprimer les inscriptions aux tournois
+(les participations dans la table PARTICIPER)
+
+Etape 5: Supprimer l'equipe
+DELETE /api/equipes/{id_equipe}?token=VOTRE_TOKEN
+
+ERREURS POSSIBLES:
+------------------
+- "Impossible de supprimer: l'equipe contient des membres"
+  -> Supprimez d'abord les membres de l'equipe
+
+- "Impossible de supprimer: l'equipe participe a des matchs"
+  -> Supprimez d'abord les matchs ou l'equipe joue
+
+- "Impossible de supprimer: l'equipe participe a des tournois"
+  -> Retirez d'abord l'equipe des tournois
+
+- "Impossible de supprimer: l'equipe est gagnante d'un tournoi"
+  -> Modifiez le tournoi pour retirer cette equipe comme gagnante
+
+
+================================================================================
+                        EXEMPLES AVEC CURL
+================================================================================
+
+# Obtenir un token
+curl -X POST http://localhost/ap-armee-final/api/auth/token \
+  -H "Content-Type: application/json" \
+  -d '{"username":"email@test.com","password":"password123"}'
+
+# Lister les tournois avec token dans header
+curl http://localhost/ap-armee-final/api/tournois \
+  -H "Authorization: Bearer VOTRE_TOKEN"
+
+# Lister les tournois avec token dans URL
+curl "http://localhost/ap-armee-final/api/tournois?token=VOTRE_TOKEN"
+
+# Creer un tournoi
+curl -X POST http://localhost/ap-armee-final/api/tournois \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer VOTRE_TOKEN" \
+  -d '{"nom":"Mon Tournoi","nomjeu":"Valorant","statuts":"Planifie"}'
+
+
+================================================================================
+                     EXEMPLES AVEC POWERSHELL
+================================================================================
+
+# Obtenir un token
+$result = Invoke-RestMethod -Uri "http://localhost/ap-armee-final/api/auth/token" `
+  -Method POST -ContentType "application/json" `
+  -Body '{"username":"email@test.com","password":"password123"}'
+$token = $result.data.access_token
+
+# Lister les tournois
+Invoke-RestMethod -Uri "http://localhost/ap-armee-final/api/tournois" `
+  -Headers @{Authorization="Bearer $token"}
+
+# Creer un tournoi
+Invoke-RestMethod -Uri "http://localhost/ap-armee-final/api/tournois" `
+  -Method POST -ContentType "application/json" `
+  -Headers @{Authorization="Bearer $token"} `
+  -Body '{"nom":"Mon Tournoi","nomjeu":"Valorant","statuts":"Planifie"}'
+
+
+================================================================================
+                      UTILISATION DANS LE NAVIGATEUR
+================================================================================
+
+Apres connexion sur le site, recuperez votre token:
+1. Ouvrez la console (F12)
+2. Tapez: localStorage.getItem('auth_token')
+3. Copiez le token
+
+Puis accedez directement aux URLs:
+http://localhost/ap-armee-final/api/tournois?token=VOTRE_TOKEN
+http://localhost/ap-armee-final/api/equipes?token=VOTRE_TOKEN
+http://localhost/ap-armee-final/api/matchs?token=VOTRE_TOKEN
+http://localhost/ap-armee-final/api/membres?token=VOTRE_TOKEN
+
+
+================================================================================
+                              NOTES
+================================================================================
+
+- Le token expire apres 1 heure (3600 secondes)
+- Apres expiration, reconnectez-vous pour obtenir un nouveau token
+- Les requetes POST, PUT, DELETE necessitent un Body JSON
+- Les requetes GET peuvent etre testees directement dans le navigateur
+
+================================================================================
+                     AP ARMEE - 2025
+================================================================================
